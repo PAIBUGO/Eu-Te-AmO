@@ -1,10 +1,62 @@
-const sweetMessages = [
-      'Minha flor, até quando você está quietinha, sua presença me faz bem. 🩵',
-      'Lembrete: seus cachos são lindos. E eu prometo não bagunçar. ksksks',
-      'Você, uma quadra, uma bola e uma competição que eu provavelmente vou perder. 🏀',
-      'Ainda temos yakisoba para provar, livros para dividir e muitos céus para observar. 🌅',
-      'Gosto de ouvir você falar. Não precisa encurtar suas histórias comigo. 💌',
-      'Que Deus cuide de nós e nos ensine a amar com paciência, verdade e sabedoria. 🤍'
+const 'Minha flor, espero que hoje você encontre motivos para sorrir até nas pequenas coisas. 🌷',
+
+'Seus olhos têm esse jeito de me lembrar o outono: bonitos, tranquilos e cheios de encanto. 🍂',
+
+'Um dia ainda teremos aquela estante enorme, cheia de livros e histórias para compartilhar. 📚',
+
+'Não importa quantas vezes você me desafie no basquete, eu ainda vou querer outra partida. 🏀',
+
+'Espero que nunca faltem flores no seu caminho, nem motivos para lembrar o quanto você é especial. 🌸',
+
+'Você tem um jeitinho tão seu de enxergar as coisas. Gosto de conhecer o mundo um pouquinho pelos seus olhos. 🩵',
+
+'Que um dia possamos olhar para trás e sorrir por todas as pequenas aventuras que vivemos.',
+
+'Já estou considerando criar uma planilha para registrar nossas futuras avaliações gastronômicas. ksksks 🍜',
+
+'Entre uma conversa sobre matemática, um livro e uma partida de basquete, sempre encontro mais um motivo para admirar você.',
+
+'Minha futura companhia de passeios, livrarias, praias e observações aleatórias do céu. 🌅',
+
+'Não se esqueça de descansar, minha flor. Você também merece dias sem cobranças. 🤍',
+
+'Admiro sua dedicação, inclusive quando você mesma não percebe o quanto está se esforçando.',
+
+'Um dia quero conhecer todos esses lugares com você, sem pressa, aproveitando cada detalhe.',
+
+'Você sabia que ainda temos muitas mangas para dividir? Essa parceria gastronômica precisa continuar. 🥭',
+
+'Espero que seus sonhos floresçam no tempo certo e que Deus conduza cada um dos seus passos. 🌷',
+
+'Se Sherlock precisasse investigar por que gosto tanto de você, acho que encontraria evidências demais. ksksks 🔎',
+
+'Prometo continuar aprendendo sobre você, inclusive aquelas pequenas particularidades que ainda não conheço. 💌',
+
+'Que nunca nos faltem conversas sinceras, respeito, companheirismo e vontade de fazer o bem um ao outro.',
+
+'Minha atleta favorita merece uma medalha. Embora eu ainda questione algumas das suas decisões na quadra. ksksks 🏀',
+
+'Tem dias em que não precisamos de grandes acontecimentos. Sua companhia já torna o dia especial. 🩵',
+
+'Que Deus nos dê sabedoria para viver o presente com gratidão e construir o futuro com responsabilidade. 🤍',
+
+'Um café, uma livraria, uma caminhada e você falando sobre algum livro. Parece um ótimo dia para mim.',
+
+'Nunca deixe de lado essa sua curiosidade de conhecer, aprender e descobrir coisas novas.',
+
+'Você é uma pessoa inteira, com seus próprios sonhos, planos e caminhos. E eu gosto de conhecer cada vez mais essa pessoa.',
+
+'Minha flor, que seu coração encontre descanso na presença do Senhor hoje e sempre. 🕊️',
+
+'Entre Orgulho e Preconceito e Sherlock, ainda precisamos descobrir qual personagem combina mais com você. ksksks 📖',
+
+'Não esqueça: você não precisa conquistar o mundo todos os dias. Um passo de cada vez também é progresso.',
+
+'Que nossas lembranças sejam construídas com verdade, carinho e Cristo sempre no centro. ❤️',
+
+'Se eu pudesse escolher uma próxima aventura, seria descobrir mais um lugar bonito ao seu lado. 🌅',
+
+'Um lembrete aleatório: gosto de você nos dias animados, nos tranquilos e em todos os seus jeitinhos.'
     ];
     let toastTimer;
     function notify(message) {
