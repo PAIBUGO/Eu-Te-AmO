@@ -86,7 +86,7 @@ const sweetMessages = [
         }
       });
       court.appendChild(ball);
-      hoopTimer = setTimeout(moveHoop, 1900);
+      hoopTimer = setTimeout(moveHoop, 190);
     }
     document.getElementById('start-game').addEventListener('click', () => {
       clearTimeout(hoopTimer);
