@@ -1,4 +1,4 @@
-# Pedro & Manu — 8 meses
+# Pedro & Manu 8 meses
 
 ## Estrutura
 - `index.html`: estrutura e conteúdo da página.
