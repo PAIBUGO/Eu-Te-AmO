@@ -7,12 +7,15 @@ const sweetMessages = [
       'Que Deus cuide de nós e nos ensine a amar com paciência, verdade e sabedoria. 🤍'
     ];
     let toastTimer;
-    document.getElementById('heart-button').addEventListener('click', () => {
+    function notify(message) {
       const toast = document.getElementById('toast');
-      toast.textContent = sweetMessages[Math.floor(Math.random() * sweetMessages.length)];
+      toast.textContent = message;
       toast.classList.add('show');
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => toast.classList.remove('show'), 3600);
+    }
+    document.getElementById('heart-button').addEventListener('click', () => {
+      notify(sweetMessages[Math.floor(Math.random() * sweetMessages.length)]);
       burstPetals(7);
     });
 
@@ -26,12 +29,27 @@ const sweetMessages = [
     document.getElementById('show-reply').addEventListener('click', () => {
       const value = document.getElementById('reply-text').value.trim();
       const output = document.getElementById('reply-output');
+      const copyButton = document.getElementById('copy-reply');
       if (!value) {
-        output.textContent = 'Escreva qualquer coisinha antes de mostrar sua resposta. 🩵';
+        output.textContent = 'Escreva qualquer coisinha antes de revelar sua cartinha. 🩵';
+        copyButton.hidden = true;
       } else {
-        output.textContent = 'Uma resposta da Manu: “' + value + '”';
+        output.textContent = 'Uma cartinha da Manu:\n\n“' + value + '”';
+        copyButton.hidden = false;
       }
       output.classList.add('show');
+    });
+
+    document.getElementById('copy-reply').addEventListener('click', async () => {
+      const value = document.getElementById('reply-text').value.trim();
+      if (!value) return;
+      const textToCopy = 'Uma cartinha da Manu:\n\n“' + value + '”';
+      try {
+        await navigator.clipboard.writeText(textToCopy);
+        notify('Cartinha copiada. Guarde com carinho. 🩵');
+      } catch (error) {
+        notify('Não foi possível copiar automaticamente. Você ainda pode selecionar o texto e tirar um print. 🩵');
+      }
     });
 
     function burstPetals(amount) {
@@ -86,7 +104,7 @@ const sweetMessages = [
         }
       });
       court.appendChild(ball);
-      hoopTimer = setTimeout(moveHoop, 190);
+      hoopTimer = setTimeout(moveHoop, 900);
     }
     document.getElementById('start-game').addEventListener('click', () => {
       clearTimeout(hoopTimer);
@@ -113,27 +131,66 @@ const sweetMessages = [
       el.style.animationDuration = (7 + Math.random() * 5) + 's';
       document.body.appendChild(el);
       setTimeout(() => el.remove(), 13000);
-    }, 1250);
+    }, 2200);
 
-    // Galeria: ampliar e fechar fotografias.
+    // Galeria: amplia fotografias e preserva um estado elegante quando um arquivo falta.
     const photoViewer = document.getElementById('photo-viewer');
     const viewerImage = document.getElementById('viewer-image');
+    let lastPhotoTrigger = null;
     document.querySelectorAll('.memory-photo').forEach((photo) => {
+      const image = photo.querySelector('img');
+
+      function markPhotoUnavailable() {
+        if (photo.dataset.unavailable === 'true') return;
+        photo.dataset.unavailable = 'true';
+        photo.classList.add('photo-unavailable');
+        const fallback = document.createElement('span');
+        fallback.className = 'photo-fallback';
+        fallback.textContent = 'FOTOGRAFIA AINDA NÃO DISPONÍVEL';
+        fallback.setAttribute('aria-hidden', 'true');
+        photo.insertBefore(fallback, photo.firstChild);
+      }
+
+      if (image) image.addEventListener('error', markPhotoUnavailable, { once: true });
+
       photo.addEventListener('click', () => {
-        viewerImage.src = photo.dataset.photo;
+        if (!image || photo.dataset.unavailable === 'true' || !image.complete || image.naturalWidth === 0) {
+          markPhotoUnavailable();
+          notify('Esta lembrança ainda não tem uma fotografia publicada aqui. 🩵');
+          return;
+        }
+        lastPhotoTrigger = photo;
+        viewerImage.src = image.currentSrc || photo.dataset.photo;
         photoViewer.classList.add('open');
         document.body.style.overflow = 'hidden';
+        document.getElementById('close-photo').focus();
       });
     });
+
     function closePhotoViewer() {
       photoViewer.classList.remove('open');
       document.body.style.overflow = '';
       viewerImage.removeAttribute('src');
+      if (lastPhotoTrigger) lastPhotoTrigger.focus();
     }
     document.getElementById('close-photo').addEventListener('click', closePhotoViewer);
     photoViewer.addEventListener('click', (event) => {
       if (event.target === photoViewer) closePhotoViewer();
     });
     document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape') closePhotoViewer();
+      if (event.key === 'Escape' && photoViewer.classList.contains('open')) closePhotoViewer();
     });
+
+    // O vídeo apresenta uma alternativa visual caso o arquivo ainda não exista.
+    const memoryVideo = document.getElementById('memory-video');
+    const videoFallback = document.getElementById('video-fallback');
+    if (memoryVideo && videoFallback) {
+      memoryVideo.addEventListener('error', () => {
+        memoryVideo.hidden = true;
+        videoFallback.hidden = false;
+      });
+      memoryVideo.addEventListener('canplay', () => {
+        memoryVideo.hidden = false;
+        videoFallback.hidden = true;
+      });
+    }

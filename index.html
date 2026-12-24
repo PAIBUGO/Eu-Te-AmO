@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#080910">
   <meta name="description" content="Uma carta especial para celebrar oito meses de Pedro e Manu.">
-  <title>Oito meses  Pedro & Manu</title>
+  <title>Oito meses | Pedro & Manu</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -246,14 +246,21 @@
 
 </section>
 
-      </div>
-      <div class="memory-video">
+    <section class="memory-video-section" aria-label="Vídeo de lembrança">
+      <div class="memory-video" id="memory-video-card">
         <div class="section-kicker" style="margin:2px 4px 12px">um registro em movimento</div>
-        <video controls playsinline preload="metadata" poster="assets/fotos/memoria-01.webp">
-          <source src="assets/lembranca.mp4" type="video/mp4">
-          Seu navegador não conseguiu reproduzir este vídeo.
-        </video>
-        <p>Porque algumas lembranças merecem ser vistas de novo, com calma, com carinho e com aquele sorriso bobo que aparece quando a gente percebe o quanto já viveu.</p>
+        <div class="video-frame">
+          <video id="memory-video" controls playsinline preload="metadata" poster="assets/fotos/memoria-01.webp">
+            <source src="assets/lembranca.mp4" type="video/mp4">
+            Seu navegador não conseguiu reproduzir este vídeo.
+          </video>
+          <div class="video-fallback" id="video-fallback" hidden>
+            <span class="video-fallback-mark">♡ · 08</span>
+            <strong>Um registro que ainda merece ser revisto.</strong>
+            <p>O vídeo original ainda não está disponível neste espaço. Quando o arquivo for incluído na página, ele poderá ser reproduzido aqui.</p>
+          </div>
+        </div>
+        <p class="video-caption">Porque algumas lembranças merecem ser vistas de novo, com calma, com carinho e com aquele sorriso bobo que aparece quando a gente percebe o quanto já viveu.</p>
       </div>
     </section>
 <section>
@@ -263,7 +270,7 @@
           <h2>Temos umas experiências pendentes...</h2>
           <p>Existem comidas que você ainda não provou e uma pessoa aqui que quer muito te levar para conhecer e comer todas essas. Mas esta parte merece ser revelada com um pouquinho de suspense, só um pouquinho, prometo. ksksksks</p>
           <button class="secondary" type="button" id="reveal-button">Descobrir a surpresa</button>
-          <div class="reveal" id="reveal-box"><strong>Nosso encontro vai ser no restaurante bauru 🍜</strong><p>Eu sei que você ainda não foi lá, eu tambem não quero escolher um lugar legal, tomar a iniciativa e dividir essa primeira experiência com você. Depois a gente dá a nossa nota, porque eu já conheço essa sua vontade de avaliar tudo direitinho. ❤️</p></div>
+          <div class="reveal" id="reveal-box"><strong>Nosso encontro vai ser no restaurante Bauru. 🍜</strong><p>Eu sei que você ainda não foi lá. Quero conhecer esse lugar com você: tomar a iniciativa, dividir essa primeira experiência e, depois, dar a nossa nota — porque eu já conheço sua vontade de avaliar tudo direitinho. ❤️</p></div>
         </div>
         <div class="surprise-side"><div><span class="question">O que será que vem aí?</span><span class="food">🎁</span></div></div>
       </div>
@@ -280,15 +287,30 @@
     </section>
 
     <section>
-      <div class="section-head"><div><div class="section-kicker">  agora é sua vez</div><h2>Quero ler o que você diria. TIRE PRINT, NÃO TEM BANCO DE DADOS</h2></div><div class="section-aside">Uma resposta, uma brincadeira, um elogio ou até uma reclamação sobre eu ter colocado basquete na página.</div></div>
+      <div class="section-head">
+        <div><div class="section-kicker">agora é sua vez</div><h2>Uma cartinha de volta.</h2></div>
+        <div class="section-aside">Uma resposta, uma brincadeira, um elogio ou até uma reclamação sobre eu ter colocado basquete na página. Quero ler do seu jeitinho.</div>
+      </div>
       <div class="reply">
-        <div style="min-width:0"><label for="reply-text">Uma cartinha de volta</label><textarea id="reply-text" placeholder="Escreva aqui, minha flor..."></textarea><p class="reply-note">O texto aparece apenas nesta página enquanto ela estiver aberta. Ele não é enviado nem salvo em nenhum serviço.</p></div>
-        <button type="button" id="show-reply">Mostrar resposta</button>
+        <div class="reply-field">
+          <label for="reply-text">O que você gostaria de me dizer?</label>
+          <textarea id="reply-text" placeholder="Escreva aqui, minha flor..." rows="4"></textarea>
+          <p class="reply-note">Sua resposta fica somente nesta página, enquanto ela estiver aberta. Nada é enviado nem guardado em um servidor. Você pode copiá-la ou tirar um print para guardar.</p>
+        </div>
+        <div class="reply-actions">
+          <button type="button" id="show-reply">Revelar cartinha</button>
+          <button type="button" id="copy-reply" class="secondary copy-reply" hidden>Copiar resposta</button>
+        </div>
         <div class="reply-output" id="reply-output" aria-live="polite"></div>
       </div>
     </section>
 
-    <footer class="footer"><span class="heartline">“Cristo em primeiro lugar; que Ele também seja o centro do nosso amor.”</span>FEITO COM CARINHO · PEDRO · PARA MY FALL<br>OITO MESES DE NÓS, OITO MESES DE CRISTO <span style="color:var(--pink)">♡</span></footer>
+    <footer class="footer">
+      <span class="footer-symbol" aria-hidden="true">∞</span>
+      <span class="heartline">“Cristo em primeiro lugar; que Ele também seja o centro do nosso amor.”</span>
+      <p class="footer-message">Oito meses de nós. E ainda há tanto para viver, com Cristo no centro.</p>
+      <span class="footer-credit">UM REGISTRO FEITO COM CARINHO · PEDRO ♡ MANU · PARA MINHA FLOR</span>
+    </footer>
   </main>
 
   <button class="floating-heart" id="heart-button" type="button" aria-label="Uma mensagem carinhosa">♡</button>
