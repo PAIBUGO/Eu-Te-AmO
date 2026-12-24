@@ -1,0 +1,31 @@
+PACOTE DE MELHORIAS — PEDRO & MANU
+
+Este pacote contém o script aplicar_melhorias.py.
+
+COMO USAR
+1. Baixe o ZIP e extraia seu conteúdo.
+2. Coloque aplicar_melhorias.py na pasta principal do projeto Eu-Te-AmO, junto de:
+   - index.html
+   - script.js
+   - style.css
+3. Abra o terminal nessa pasta.
+4. Execute: python aplicar_melhorias.py
+5. Confira os arquivos alterados e publique as alterações no GitHub Pages.
+
+O script cria cópias de segurança com a extensão .backup-DATA-HORA antes de alterar os arquivos.
+Ele interrompe a execução sem modificar os arquivos caso não encontre os trechos esperados.
+
+MELHORIAS INCLUÍDAS
+- Correção da estrutura HTML na transição entre galeria e vídeo.
+- Estado visual elegante para fotografias e vídeo que não estejam disponíveis.
+- Cartinha de resposta com botão para copiar o texto.
+- Ajustes de texto, hierarquia e rodapé.
+- Ritmo do desafio de basquete um pouco mais confortável.
+- Menos pétalas automáticas para reduzir distrações.
+
+IMPORTANTE SOBRE AS MÍDIAS
+O repositório consultado não apresentou a pasta assets/ na raiz. O HTML referencia:
+- assets/fotos/memoria-01.webp até memoria-14.webp
+- assets/lembranca.mp4
+
+O script não cria nem substitui essas lembranças. Recoloque os seus arquivos originais nesses caminhos para que apareçam na página.
