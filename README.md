@@ -12,3 +12,5 @@ Abra `index.html` no navegador. Mantenha os arquivos e pastas nesta estrutura.
 
 ## Publicar no GitHub Pages
 Envie todos os arquivos e a pasta `assets` para o repositório, preservando os nomes e caminhos.
+
+Atualização da publicação após melhorias visuais.
