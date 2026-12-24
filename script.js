@@ -95,7 +95,7 @@ const sweetMessages = [
         if (score >= 8) {
           gameActive = false;
           clearTimeout(hoopTimer);
-          gameMessage.textContent = '🏆 OITO CESTAS! Eu sabia que você conseguiria. Agora pode comemorar, campeã.';
+          gameMessage.textContent = '🏆 OITO CESTAS! Eu sabia que você conseguiria. Agora pode comemorar, my campeã.';
           document.getElementById('start-game').textContent = 'Jogar novamente';
           burstPetals(18);
         } else {
