@@ -1,4 +1,5 @@
-const 'Minha flor, espero que hoje você encontre motivos para sorrir até nas pequenas coisas. 🌷',
+const sweetMessages = [
+    'Minha flor, espero que hoje você encontre motivos para sorrir até nas pequenas coisas. 🌷',
 
 'Seus olhos têm esse jeito de me lembrar o outono: bonitos, tranquilos e cheios de encanto. 🍂',
 
