@@ -1,4 +1,11 @@
 const sweetMessages = [
+  'Minha flor, até quando você está quietinha, sua presença me faz bem. 🩵',
+  'Lembrete: seus cachos são lindos. E eu prometo não bagunçar. ksksks',
+  'Você, uma quadra, uma bola e uma competição que eu provavelmente vou perder. 🏀',
+  'Ainda temos muitas comidas para provar, livros para dividir e muitos céus para observar. 🌅',
+  'Gosto de ouvir você falar. Não precisa encurtar suas histórias comigo. 💌',
+  'Que Deus cuide de nós e nos ensine a amar com paciência, verdade e sabedoria. 🤍',
+
     'Minha flor, espero que hoje você encontre motivos para sorrir até nas pequenas coisas. 🌷',
 
 'Seus olhos têm esse jeito de me lembrar o outono: bonitos, tranquilos e cheios de encanto. 🍂',
@@ -148,12 +155,12 @@ const sweetMessages = [
         if (score >= 8) {
           gameActive = false;
           clearTimeout(hoopTimer);
-          gameMessage.textContent = '🏆 OITO CESTAS! Eu sabia que você conseguiria. Agora pode comemorar, my campeã.';
+          gameMessage.textContent = '🏆 OITO CESTAS! Eu sabia que você conseguiria. Agora pode comemorar, minha campeã.';
           document.getElementById('start-game').textContent = 'Jogar novamente';
           burstPetals(18);
         } else {
           gameMessage.textContent = ['Boa! Mais uma. 🏀', 'Essa foi bonita!', 'Aí sim, minha atleta!', 'Não dá chance para a concorrência!'][Math.floor(Math.random() * 4)];
-          hoopTimer = setTimeout(moveHoop, 180);
+          hoopTimer = setTimeout(moveHoop, 900);
         }
       });
       court.appendChild(ball);
